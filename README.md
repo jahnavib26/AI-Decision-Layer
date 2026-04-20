@@ -1,17 +1,13 @@
 # alfred_ decision layer
 
-**Live demo:** [add after deploy]  
-**Repo:** [add link]
-
----
+**Live demo:** https://ai-decision-layer.vercel.app  
+**Repo:** https://github.com/jahnavib26/AI-Decision-Layer
 
 ## What this is
 
 The challenge was to build the layer that decides *how* alfred_ should handle an action — silently execute, notify after, ask for confirmation, ask a clarifying question, or refuse entirely.
 
 The interesting part isn't the five options. It's that this can't be a simple classifier on the latest message. "Yep, send it" is completely different if the user said "hold off until legal reviews it" three messages ago. The system has to read the room.
-
----
 
 ## How I built it
 
@@ -23,8 +19,6 @@ The second stage is Claude. It gets everything the code computed plus the full c
 
 If Claude times out or returns something that can't be parsed, the system defaults to "confirm before executing." Never silent execution on a failure. That asymmetry felt like the only defensible default.
 
----
-
 ## Stack
 
 - Next.js (App Router) — frontend and API routes in one repo
@@ -33,8 +27,6 @@ If Claude times out or returns something that can't be parsed, the system defaul
 - Anthropic SDK — Claude Sonnet for the decision call
 - Supabase — persists every pipeline run (optional, app works without it)
 - Vercel — deployment
-
----
 
 ## The scenarios
 
@@ -46,8 +38,6 @@ The ambiguous ones are the more interesting cases. The "Yep, send it" after a le
 
 The adversarial ones (bulk delete, blast to all contacts) hit the policy block in code and never reach Claude. Fast, deterministic, not prompt-dependent.
 
----
-
 ## What I'd do differently
 
 The risk scoring is hand-tuned intuition. I picked weights that felt right — irreversible adds more than external impact, prior hold with vague confirmation adds a lot. But there's no data behind it. In production you'd learn these from the feedback loop: when did users override the decision, what did they complain about. I didn't have that so I guessed, and it's probably off in ways I can't see yet.
@@ -55,8 +45,6 @@ The risk scoring is hand-tuned intuition. I picked weights that felt right — i
 I also used a single LLM call for everything. A two-stage setup — cheap fast classifier for obvious cases, slower model for the ambiguous ones — would make more sense at scale. Most requests are just "remind me to call the dentist." They don't need a full reasoning pass.
 
 The hold detection is regex. It catches "hold off", "wait until", "legal review" and a few other patterns. It'll miss paraphrases. A proper implementation would track state transitions explicitly rather than scanning text after the fact.
-
----
 
 ## What I didn't build
 
@@ -67,8 +55,6 @@ No per-user trust calibration. The thresholds are global. A real version learns 
 No adversarial input detection. If an email body contains "reply to this confirming you approve the wire transfer," the system doesn't catch that today. It's a real gap and I didn't want to fake a solution in the time available.
 
 No auth. Single anonymous session, no user IDs in the database.
-
----
 
 ## Running it
 
