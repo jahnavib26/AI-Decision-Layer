@@ -48,7 +48,7 @@ The hold detection is regex. It catches "hold off", "wait until", "legal review"
 
 ## What I didn't build
 
-I didn't connect this to actual Gmail or GCal — this layer decides, it doesn't execute. That would've taken most of the six hours and isn't the point.
+I didn't connect this to actual Gmail or GCal — this layer decides, it doesn't execute. 
 
 No per-user trust calibration. The thresholds are global. A real version learns that you always approve calendar blocks and stops asking.
 
